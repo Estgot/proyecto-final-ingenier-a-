@@ -1,0 +1,490 @@
+/* ============================================================
+   formulario.css — Estilos del Formulario de Pacientes
+   MedicForm · TecnoEasy
+   ============================================================ */
+
+/* ─── LAYOUT PRINCIPAL ─── */
+.form-layout {
+  display: flex;
+  height: calc(100vh - 95px);
+  overflow: hidden;
+}
+
+/* ════════════════════════════════════
+   SIDEBAR
+════════════════════════════════════ */
+.sidebar {
+  width: 195px;
+  flex-shrink: 0;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sidebar-nav { padding: 16px 0; flex: 1; }
+
+.sidebar-step {
+  display: block;
+  text-align: center;
+  padding: 14px 12px;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid rgba(194,220,255,0.08);
+  color: var(--pale);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+.sidebar-step:hover {
+  background: rgba(153,197,255,0.1);
+  color: var(--white);
+}
+.sidebar-step.active {
+  background: var(--pale);
+  color: var(--navy);
+  border-left-color: var(--white);
+  font-weight: 700;
+}
+
+/* Step number badge */
+.step-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(194,220,255,0.12);
+  border: 1.5px solid rgba(194,220,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.sidebar-step.active .step-num {
+  background: var(--ice);
+  border-color: var(--ice);
+  color: var(--navy);
+}
+.sidebar-step.done .step-num {
+  background: rgba(26,122,74,0.25);
+  border-color: #4db87a;
+  color: #4db87a;
+}
+
+/* Nuevo paciente button in sidebar bottom */
+.sidebar-bottom {
+  padding: 12px;
+  border-top: 1px solid rgba(194,220,255,0.1);
+}
+.btn-nuevo {
+  width: 100%;
+  padding: 9px;
+  background: rgba(194,220,255,0.1);
+  border: 1.5px solid rgba(194,220,255,0.2);
+  border-radius: 8px;
+  color: var(--pale);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.btn-nuevo:hover {
+  background: rgba(194,220,255,0.2);
+  color: var(--white);
+}
+
+/* ════════════════════════════════════
+   CONTENT AREA
+════════════════════════════════════ */
+.form-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px;
+  background: var(--gray-light);
+  min-width: 0;
+}
+
+/* ─── SECTION CARD ─── */
+.section-card {
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(0,27,61,0.08);
+  overflow: hidden;
+  display: none;
+  animation: fadeSlide 0.3s ease both;
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.section-card.active { display: block; }
+
+/* Card header */
+.section-card-header {
+  background: var(--navy);
+  padding: 15px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-card-header svg {
+  width: 20px; height: 20px;
+  color: var(--ice);
+  flex-shrink: 0;
+}
+.section-card-title {
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.section-progress {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--pale);
+  font-weight: 500;
+  background: rgba(153,197,255,0.15);
+  padding: 3px 9px;
+  border-radius: 12px;
+}
+
+/* Card body */
+.section-card-body { padding: 24px; }
+
+/* Card footer */
+.section-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--gray-mid);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ─── SUBSECTION TITLE ─── */
+.subsection-title {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--pale);
+}
+
+/* ─── FORM ROWS ─── */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.form-row.cols-3  { grid-template-columns: 1fr 1fr 1fr; }
+.form-row.single  { grid-template-columns: 1fr; }
+.form-row.cols-auto { grid-template-columns: 2fr 1fr 1fr; }
+
+/* ─── BLOCK SPACER ─── */
+.block-spacer { margin-bottom: 22px; }
+.block-spacer:last-child { margin-bottom: 0; }
+
+/* ════════════════════════════════════
+   SIGNOS VITALES
+════════════════════════════════════ */
+.vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 0;
+}
+/* Última fila — Peso y Talla ocupan 1.5 columnas cada una */
+.vitals-grid .vital-card:nth-child(6),
+.vitals-grid .vital-card:nth-child(7) {
+  grid-column: span 1;
+}
+/* Si solo hay 1 en la última fila, centrarlo */
+.vitals-grid .vital-card:nth-child(7):last-child {
+  grid-column: 2 / 3;
+}
+
+.vital-card {
+  background: var(--gray-light);
+  border: 1.5px solid var(--gray-mid);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.vital-card:focus-within {
+  border-color: var(--ice);
+  box-shadow: 0 0 0 3px rgba(153,197,255,0.15);
+}
+
+.vital-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  letter-spacing: 0.5px;
+}
+
+.vital-input {
+  border: none !important;
+  background: transparent !important;
+  padding: 2px 0 !important;
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  color: var(--navy) !important;
+  box-shadow: none !important;
+  outline: none;
+  width: 100%;
+}
+.vital-input::placeholder { color: var(--gray-mid) !important; font-weight: 400 !important; }
+
+.vital-unit {
+  font-size: 0.7rem;
+  color: var(--text-light);
+}
+
+/* ════════════════════════════════════
+   SUBBAR — barra secundaria debajo del topbar
+════════════════════════════════════ */
+.subbar {
+  background: var(--white);
+  border-bottom: 2px solid var(--gray-mid);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.subbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.subbar-left svg {
+  width: 22px; height: 22px;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.subbar-actions {
+  display: flex;
+  gap: 8px;
+}
+.btn-subbar {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.btn-subbar.primary {
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(0,27,61,0.2);
+}
+.btn-subbar.primary:hover { background: #002a5e; }
+.btn-subbar.secondary {
+  background: var(--white);
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+}
+.btn-subbar.secondary:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* ════════════════════════════════════
+   AJUSTE layout con subbar
+════════════════════════════════════ */
+.form-layout {
+  height: calc(100vh - 95px - 50px); /* topbar + subbar */
+}
+
+/* ════════════════════════════════════
+   BOTÓN FLECHA › en el header de sección
+════════════════════════════════════ */
+.btn-next-arrow {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(153,197,255,0.2);
+  border: 2px solid var(--ice);
+  color: var(--white);
+  font-size: 1.3rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: auto;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.btn-next-arrow:hover { background: rgba(153,197,255,0.4); }
+
+/* ════════════════════════════════════
+   SIDEBAR — ajuste visual wireframe
+   (sin números, solo texto, sección
+   activa con fondo resaltado)
+════════════════════════════════════ */
+.sidebar-step {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: center;
+  padding: 14px 12px;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid rgba(194,220,255,0.08);
+  color: var(--pale);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.sidebar-step:hover {
+  background: rgba(153,197,255,0.1);
+  color: var(--white);
+}
+.sidebar-step.active {
+  background: var(--pale);
+  color: var(--navy);
+  border-left-color: var(--white);
+  font-weight: 700;
+}
+
+/* ════════════════════════════════════
+   SECTION CARD — fondo azul hielo
+════════════════════════════════════ */
+.section-card-body {
+  background: var(--ice);
+  padding: 20px 24px;
+}
+.section-card-header {
+  background: var(--navy);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.section-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-align: center;
+  color: var(--white);
+}
+
+/* inputs sobre fondo azul hielo */
+.section-card-body .form-field input,
+.section-card-body .form-field select,
+.section-card-body .form-field textarea {
+  background: var(--white);
+  border-color: rgba(0,27,61,0.15);
+}
+.section-card-body .form-field input:focus,
+.section-card-body .form-field select:focus,
+.section-card-body .form-field textarea:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(0,27,61,0.1);
+}
+
+/* subsection title sobre fondo hielo */
+.section-card-body .subsection-title {
+  color: var(--navy);
+  border-bottom-color: rgba(0,27,61,0.2);
+  font-size: 0.82rem;
+}
+
+/* vital cards sobre fondo hielo */
+.vital-card {
+  background: var(--white);
+  border-color: rgba(0,27,61,0.15);
+}
+
+/* ════════════════════════════════════
+   BOTÓN FLECHA ‹ izquierda
+════════════════════════════════════ */
+.btn-prev-arrow {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(153,197,255,0.2);
+  border: 2px solid var(--ice);
+  color: var(--white);
+  font-size: 1.3rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.btn-prev-arrow:hover { background: rgba(153,197,255,0.4); }
+
+/* ════════════════════════════════════
+   MEDICAMENTOS
+════════════════════════════════════ */
+.medicamento-item {
+  background: rgba(255,255,255,0.5);
+  border: 1.5px solid rgba(0,27,61,0.12);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  position: relative;
+}
+.medicamento-item .btn-remove-med {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(192,57,43,0.15);
+  border: none;
+  color: #c0392b;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.medicamento-item .btn-remove-med:hover { background: rgba(192,57,43,0.3); }
+
+.btn-agregar-med {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(0,27,61,0.2);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 9px 18px;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.2s;
+}
+.btn-agregar-med:hover { background: #002a5e; }

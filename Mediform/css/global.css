@@ -1,0 +1,480 @@
+/* ============================================================
+   global.css — Variables, reset, topbar, botones, modales
+   MedicForm · TecnoEasy
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ─── VARIABLES ─── */
+:root {
+  --navy:       #001b3d;
+  --pale:       #c2dcff;
+  --ice:        #99c5ff;
+  --white:      #ffffff;
+  --gray-light: #f0f4f9;
+  --gray-mid:   #dce8f5;
+  --text-dark:  #0a1628;
+  --text-mid:   #3a5070;
+  --text-light: #7a96b5;
+  --danger:     #c0392b;
+  --success:    #1a7a4a;
+  --radius:     10px;
+  --shadow:     0 4px 24px rgba(0,27,61,0.13);
+  --shadow-lg:  0 8px 40px rgba(0,27,61,0.18);
+  --font-head:  'Outfit', sans-serif;
+  --font-body:  'DM Sans', sans-serif;
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--gray-light);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-mid); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ice); }
+
+/* ─── TOPBAR ─── */
+.topbar {
+  background: var(--navy);
+  height: 95px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  box-shadow: 0 2px 12px rgba(0,27,61,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+  padding: 0;
+  line-height: 0;
+}
+.topbar-logo img {
+  display: block;
+  height: 95px;
+  width: auto;
+}
+.topbar-logo svg { width: 26px; height: 26px; flex-shrink: 0; color: var(--ice); }
+.topbar-logo-text {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--white);
+  letter-spacing: -0.3px;
+}
+.topbar-logo-text span { color: var(--ice); }
+.topbar-sub {
+  font-size: 0.6rem;
+  color: var(--pale);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: -3px;
+}
+.topbar-spacer { flex: 1; }
+.topbar-actions { display: flex; gap: 8px; }
+
+/* ─── TOPBAR BUTTONS ─── */
+.btn-top {
+  background: rgba(194,220,255,0.15);
+  border: 1px solid rgba(194,220,255,0.3);
+  color: var(--pale);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-top:hover { background: rgba(194,220,255,0.28); color: var(--white); }
+.btn-top.danger { border-color: rgba(220,80,60,0.4); color: #ff8f83; }
+.btn-top.danger:hover { background: rgba(220,80,60,0.2); }
+
+/* ─── SHARED FORM FIELDS ─── */
+.field-group { margin-bottom: 14px; }
+.field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.field-input {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid var(--gray-mid);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field-input:focus {
+  border-color: var(--ice);
+  box-shadow: 0 0 0 3px rgba(153,197,255,0.25);
+}
+.field-input::placeholder { color: var(--text-light); }
+
+/* ─── BUTTONS ─── */
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 3px 12px rgba(0,27,61,0.25);
+}
+.btn-primary:hover { background: #002a5e; box-shadow: 0 5px 18px rgba(0,27,61,0.3); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  padding: 10px 22px;
+  background: var(--white);
+  border: 1.5px solid var(--pale);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: var(--pale); }
+
+.btn-modal-ok {
+  padding: 10px 26px;
+  background: var(--navy);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-modal-ok:hover { background: #002a5e; }
+
+.btn-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  text-decoration: none;
+}
+.btn-nav svg { width: 15px; height: 15px; }
+.btn-nav.prev {
+  background: var(--white);
+  border: 1.5px solid var(--gray-mid);
+  color: var(--text-mid);
+}
+.btn-nav.prev:hover { border-color: var(--navy); color: var(--navy); }
+.btn-nav.next { background: var(--navy); color: var(--white); box-shadow: 0 2px 10px rgba(0,27,61,0.2); }
+.btn-nav.next:hover { background: #002a5e; }
+.btn-nav.success { background: var(--success); color: var(--white); box-shadow: 0 2px 10px rgba(26,122,74,0.2); }
+.btn-nav.success:hover { background: #155e39; }
+
+/* ════════════════════════════════════
+   MODALES — rediseñados
+════════════════════════════════════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,10,25,0.55);
+  backdrop-filter: blur(3px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.hidden { display: none !important; }
+
+.modal {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 520px;
+  /* Sin overflow-y aquí — lo maneja modal-body */
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  animation: modalIn 0.3s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Header fijo arriba — sin X */
+.modal-header {
+  background: var(--navy);
+  border-radius: 16px 16px 0 0;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-bottom: 2px solid rgba(255,255,255,0.15);
+}
+.modal-title {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+
+/* Body con scroll propio */
+.modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Footer fijo abajo — mismo color que header */
+.modal-footer {
+  background: var(--navy);
+  border-radius: 0 0 16px 16px;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  border-top: 2px solid rgba(255,255,255,0.15);
+}
+
+/* Botones del footer adaptados al fondo navy */
+.modal-footer .btn-secondary {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  color: var(--white);
+}
+.modal-footer .btn-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--white);
+}
+.modal-footer .btn-modal-ok {
+  background: var(--ice);
+  color: var(--navy);
+  font-weight: 700;
+}
+.modal-footer .btn-modal-ok:hover { background: var(--pale); }
+
+/* ════════════════════════════════════
+   MODAL CONFIRMACIÓN
+════════════════════════════════════ */
+.confirm-modal { max-width: 360px; }
+
+.confirm-body {
+  padding: 28px 24px 20px;
+  text-align: center;
+}
+
+/* Ícono de advertencia — triángulo limpio */
+.confirm-icon {
+  width: 58px; height: 58px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.confirm-icon svg { width: 58px; height: 58px; }
+
+.confirm-title {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+  text-align: center;
+}
+.confirm-desc {
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Footer del confirm — botones No y Sí */
+.confirm-footer {
+  background: var(--navy);
+  border-radius: 0 0 16px 16px;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border-top: 2px solid rgba(255,255,255,0.15);
+}
+/* Mismo estilo que Cancelar de editar perfil */
+.btn-confirm-no {
+  padding: 10px 22px;
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: var(--radius);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--white);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-confirm-no:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--white);
+}
+/* Mismo estilo que Guardar de editar perfil */
+.btn-confirm-yes {
+  padding: 10px 26px;
+  background: var(--ice);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-confirm-yes:hover { background: var(--pale); }
+
+/* ─── MODAL FORM ELEMENTS ─── */
+.section-label {
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--pale);
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grid .full { grid-column: 1 / -1; }
+
+.form-field { display: flex; flex-direction: column; gap: 5px; }
+.form-field label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.form-field label .req { color: #c0392b; margin-left: 2px; }
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 9px 12px;
+  border: 1.5px solid var(--gray-mid);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.87rem;
+  color: var(--text-dark);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: none;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--ice);
+  box-shadow: 0 0 0 3px rgba(153,197,255,0.2);
+}
+.form-field textarea { min-height: 72px; }
+
+/* ─── UPLOAD BOX ─── */
+.upload-box {
+  border: 2px dashed var(--ice);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  font-size: 0.8rem;
+  color: var(--text-mid);
+  position: relative;
+  overflow: hidden;
+}
+.upload-box:hover { border-color: var(--navy); background: var(--gray-light); }
+.upload-box svg {
+  width: 24px; height: 24px;
+  color: var(--ice);
+  margin-bottom: 4px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.upload-box input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upload-preview {
+  width: 40px; height: 40px;
+  border-radius: 6px;
+  object-fit: contain;
+  display: none;
+  margin: 0 auto 4px;
+}
+
+/* ─── ERROR MESSAGE ─── */
+.error-msg {
+  background: #fff0ef;
+  border: 1px solid #f5c0bc;
+  color: var(--danger);
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 0.82rem;
+  margin-top: 10px;
+  display: none;
+}
+.error-msg.show { display: block; }
+
+/* ─── UTILITY ─── */
+.hidden { display: none !important; }
+.mt-8  { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
